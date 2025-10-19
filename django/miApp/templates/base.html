@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone - Tienda Gamer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .bg-gamer { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+        .btn-gamer { 
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            border: none; 
+            color: white;
+            font-weight: bold;
+        }
+        .btn-gamer:hover { 
+            background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+            color: white;
+        }
+        .card-gamer {
+            background: #1e1e2e;
+            color: white;
+            border: 1px solid #333;
+            transition: transform 0.3s;
+        }
+        .card-gamer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+        .navbar-gamer { background: #0f3460 !important; }
+        .dropdown-menu-gamer { background: #1a1a2e; }
+        .dropdown-item-gamer { color: white; }
+        .dropdown-item-gamer:hover { background: #ee5a24; color: white; }
+    </style>
+</head>
+<body class="bg-gamer text-light">
+    
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-gamer">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'pagina_principal' %}">
+                🎮 GAMEZONE
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'pagina_principal' %}">🏠 Inicio</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            🎪 Categorías
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-gamer">
+                            <li><a class="dropdown-item dropdown-item-gamer" href="{% url 'categoria' 'teclados' %}">⌨️ Teclados</a></li>
+                            <li><a class="dropdown-item dropdown-item-gamer" href="{% url 'categoria' 'mouse' %}">🖱️ Mouse</a></li>
+                            <li><a class="dropdown-item dropdown-item-gamer" href="{% url 'categoria' 'audifonos' %}">🎧 Audífonos</a></li>
+                            <li><a class="dropdown-item dropdown-item-gamer" href="{% url 'categoria' 'monitores' %}">🖥️ Monitores</a></li>
+                            <li><a class="dropdown-item dropdown-item-gamer" href="{% url 'categoria' 'sillas' %}">💺 Sillas Gamer</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin" target="_blank">⚙️ Admin</a>
+                    </li>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
